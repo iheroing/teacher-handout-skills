@@ -11,21 +11,21 @@
 
 ```text
 请按这个 Skill 核对随附的师生版讲义，列出疑似混入正文的目录、缺图和题目与解析错位的位置。
-https://raw.githubusercontent.com/iheroing/teacher-handout-skills/main/import/SKILL.md
+https://iheroing.github.io/teacher-handout-skills/import/SKILL.html
 ```
 
 ### [互动 H5 创作](h5/SKILL.md)
 
 ```text
 请按这个 Skill 把这道语句排序题做成单文件 H5，先让学生选，再用翻页笔逐步圈出指代线索，最后揭晓答案。
-https://raw.githubusercontent.com/iheroing/teacher-handout-skills/main/h5/SKILL.md
+https://iheroing.github.io/teacher-handout-skills/h5/SKILL.html
 ```
 
 ### [PPTX 转 H5](pptx/SKILL.md)
 
 ```text
 请按这个 Skill 把随附 PPTX 的第 5–8 页转成 H5，保留原版式和单击顺序，讲者备注只给老师看。
-https://raw.githubusercontent.com/iheroing/teacher-handout-skills/main/pptx/SKILL.md
+https://iheroing.github.io/teacher-handout-skills/pptx/SKILL.html
 ```
 
 ## 常见问题

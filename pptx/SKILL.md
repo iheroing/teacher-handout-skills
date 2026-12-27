@@ -20,12 +20,12 @@ description: 将老师提供的 PPTX 按原稿转换为单文件 H5 课件，支
 - 禁用 iframe、object、embed、base 标签，禁用 localStorage、sessionStorage、document.cookie 和 alert、confirm、prompt 弹窗。
 - 大屏使用平台通用工具栏，不要重复绘制翻页、板书、激光笔、黑屏、计时器、双屏和水印。嵌入时由平台接管键盘和空白区点击，左侧三分之一后退，其余前进。翻页笔每按一次只推进一步。
 - 验证工具栏顶部和底部停靠、展开与收起。以 1366×768 投影映射到 1600×900 为例，重点内容避开 y=9–63 和 y=837–891。右上倒计时共创约占 x=1340–1540、y=38–89，官方约占 x=1148–1348、y=46–97。长阶段名、窄屏和触控模式另测。
-- 按钮用 button，拖动区和音视频外层加 data-interactive，如 <div data-interactive><video controls playsinline></video></div>。只内嵌获准使用的媒体。点击播放、拖进度条不能误翻页。离页或退回媒体出现前，在 sync 中调用 pause()。
+- 按钮用 button，拖动区和音视频外层加 data-interactive，如 `<div data-interactive><video controls playsinline></video></div>`。只内嵌获准使用的媒体。点击播放、拖进度条不能误翻页。离页或退回媒体出现前，在 sync 中调用 pause()。
 - 试讲时用画笔书写、撤销、开启激光笔，再切回指针操作课件，核对题面位置、翻页和点击。黑屏、白板与双屏分别检查声音和播放进度。
 - 同一概念保持同色，文字与背景对比清晰。事实、数据、法条以原始材料为准。
 - 固定 1600×900 舞台，正文 ≥ 25px。保留原稿比例，检查最密页和最后一拍的遮挡。
-- 在脚本执行时注册 window.__COURSEWARE_STAGE__，实现 getManifest()、sync({i,s}) 和 onState(cb)。
-- getManifest() 按顺序返回数组，每项如 {index:0,pageId:"pptx-3",title:"例题",steps:2,notes:["先请学生作答"]}。pageId 用 pptx- 加原页码，notes 是字符串数组。每份最多 200 页，每页最多 50 次推进。notes 最多 20 段，每段不超过 400 字。answer 最多 8000 字。超限时先说明拆分建议。
+- 在脚本执行时注册 `window.__COURSEWARE_STAGE__`，实现 getManifest()、sync({i,s}) 和 onState(cb)。
+- getManifest() 按顺序返回数组，每项如 `{index:0,pageId:"pptx-3",title:"例题",steps:2,notes:["先请学生作答"]}`。pageId 用 pptx- 加原页码，notes 是字符串数组。每份最多 200 页，每页最多 50 次推进。notes 最多 20 段，每段不超过 400 字。answer 最多 8000 字。超限时先说明拆分建议。
 - i 为从 0 开始的页序，s 为 0 到 steps 的当前步，静态页 steps 为 0。sync 根据 i、s 和答案显隐还原画面，支持后退和跳页，不回传事件。页内主动切步时通知 onState 注册的回调 cb({i,s})。
 - 初始显示第 1 页第 0 步。仅在独立打开时用方向键和 PageDown / PageUp 前进、后退，嵌入平台时由平台控制翻页。
 
@@ -33,7 +33,7 @@ description: 将老师提供的 PPTX 按原稿转换为单文件 H5 课件，支
 - 不要自制答案开关。平台勾选隐藏后会跳过答案步骤，并把本页答案单独显示在讲者视图。取消隐藏后，老师按翻页键逐步讲解。
 - 每页先展示题干、选项和材料，把正确选项高亮、答案、解析、评分点及泄露结论的图示全部放在最后连续几步。独立解析页和复述答案的小结页也要处理，第 0 步保留原题或不泄题的标题。
 - 以上各页必须在 getManifest() 的对应项增加 answerFrom 和 answer。answerFrom 是首次出现答案的步数（整数，1 至 steps），answer 是供讲者查看的原文纯文本字符串，包含正确答案和完整解析。普通知识页省略这两个字段，不要把答案混进 notes。
-- 示例：{index:1,pageId:"p2",title:"例题",steps:2,answerFrom:1,answer:"正确选项及原稿解析",notes:["先请学生作答"]}。示例文字请换成该页实际内容。
+- 示例 `{index:1,pageId:"p2",title:"例题",steps:2,answerFrom:1,answer:"正确选项及原稿解析",notes:["先请学生作答"]}`。示例文字请换成该页实际内容。
 - 所有答案区域的外层元素加 data-cw-answer 属性。sync({i,s,hideAnswers}) 收到 hideAnswers 为真或 s 小于 answerFrom 时，立即隐藏全部答案并清除高亮。同一步切换隐藏也要重绘。禁止点击抢先揭晓。试讲顺序为隐藏、讲者核对、揭示、回退、再次隐藏。
 
 交付前按原页码核对页数、每步显示内容、前进和回退、讲者备注、离线运行与文件大小。课件外附上原页码与成品页对应关系、差异和未验证项。若无法提供文件，请给出完整 HTML 源码和保存方法。
